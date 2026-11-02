@@ -27,8 +27,8 @@ export function parseCombinedAnswer(value){
  if(!report||report.length>40000||!parts.every(x=>typeof x==='string'&&x.trim()&&x.length<=1200))throw Error('請提供完整報告與三段回饋；完整報告上限 40,000 字，每段回饋上限 1,200 字。');
  return {report,parts};
 }
-export function plainNote({evidence='',reports={},parts=[],demo=false}){
+export function plainNote({evidence='',reports={},parts=[],demo=false,includeShort=true}){
  const headings=SHORT_HEADINGS.map((h,i)=>h+'\n'+(parts[i]||'尚未提供，待核對。')).join('\n\n');
  const reportText=Object.entries(reports).filter(([,r])=>r?.text?.trim()).map(([id,r])=>(r.label||id)+'\n'+(r.reviewed?'已人工核對；仍須區分假說與事實。':'待人工核對草稿。')+'\n\n'+r.text).join('\n\n────────────────\n\n');
- return `${demo?'虛構示範｜僅供練習':'評測與對話整理｜私人筆記'}\n\n完整分析\n\n${reportText||'尚未貼回完整分析。'}\n\n精簡回饋（人工核對後才可對外開放）\n\n${headings}\n\n作答證據\n\n${evidence||'未提供，不補猜。'}\n\n待確認與下一步\n\n區分本人自述、假設選擇與 AI 解讀；未確認的客戶 ID、事件日期和進度不補填。不自動建立任務或更新 CRM。`;
+ return `${demo?'虛構示範｜僅供練習':'評測與對話整理｜私人筆記'}\n\n完整分析\n\n${reportText||'尚未貼回完整分析。'}${includeShort?'\n\n精簡回饋（人工核對後才可對外開放）\n\n'+headings:''}\n\n作答證據\n\n${evidence||'未提供，不補猜。'}\n\n待確認與下一步\n\n區分本人自述、假設選擇與 AI 解讀；未確認的客戶 ID、事件日期和進度不補填。不自動建立任務或更新 CRM。`;
 }

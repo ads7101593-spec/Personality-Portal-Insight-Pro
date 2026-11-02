@@ -25,7 +25,7 @@ module.exports=function(source){
  source=source.slice(0,start)+fragment.slice(0,closing)+'</StudioFrame>}'+fragment.slice(closing+5)+source.slice(end);
  r('<InsightResults answers=',"<div hidden={studioSection!=='results'}><InsightResults onFeedback={()=>setStudioSection('feedback')} answers=");
  r('holland:HOLLAND_LABELS}}/>','holland:HOLLAND_LABELS}}/></div>');
- r('<SimpleFeedback demoParts=',"<div hidden={studioSection!=='feedback'}><SpecialistWorkbench purpose={analysisPurpose} onPurposeChange={setAnalysisPurpose} demoParts=");
+ r('<SimpleFeedback demoParts=',"<div hidden={studioSection!=='feedback'}><SpecialistWorkbench draftIdentity={recordCode||inputCode.trim()} purpose={analysisPurpose} onPurposeChange={setAnalysisPurpose} demoParts=");
  r('onLoadReport={setExternalReport}/>','onLoadReport={setExternalReport}/></div>');
  r('initialReport={externalReport}/>', 'initialReport={externalReport} sharedPurpose={analysisPurpose} onPurposeChange={setAnalysisPurpose}/>');
  r('<details className="original-analysis">','<details className="original-analysis" onToggle={e=>{if(e.currentTarget.open)setLegacyToolsMounted(true)}}>');

@@ -1,11 +1,11 @@
 {
-  "version": "8.0.1",
+  "version": "8.0.2",
   "publishedSite": "https://koraner.github.io/Personality-Portal-Insight-Pro/",
-  "sourceBaselineCommit": "30592bda98ed9638b87bde05c5e827d0fae6fd4e",
+  "sourceBaselineCommit": "2c430177426197f484238a6f1573236b74f4df92",
   "mode": "static-browser-local",
   "index": {
-    "bytes": 1460684,
-    "sha256": "c06930afdab4197443ca24be6039a44c7473b3675a68b24c30dc65f5974c7a74"
+    "bytes": 1628838,
+    "sha256": "725ccc0af530feee5c0a4a930b3d007c6b37e32da99d31ff0b0a335a40dc162a"
   },
   "included": [
     "Original eight questionnaire modules",
@@ -13,7 +13,10 @@
     "Complete specialist prompts and combined report/feedback workflow",
     "PDF and plain-text exports",
     "Hidden fictional demo 2222",
-    "User-chosen browser-local workspace password with no public default"
+    "User-chosen browser-local workspace password with no public default",
+    "Manual analysis JSON draft export/restore with result-code validation",
+    "Separate full report and concise feedback exports",
+    "Short feedback stale after full report, short feedback or purpose changes"
   ],
   "cloudPersistence": false,
   "automaticAiCalls": false,

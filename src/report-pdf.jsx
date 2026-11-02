@@ -11,9 +11,8 @@ export async function downloadAnalysisPdf({reports,parts,evidence,demo,onProgres
  try{
   const source=document.createElement('div');source.className='pdf-source';
   source.innerHTML=renderToStaticMarkup(<>
-   <h1>個人探索與對話報告</h1><p>{demo?'虛構示範資料，只供練習。':'私人分析資料，請確認分享對象。'} 本檔包含完整分析、精簡回饋與作答證據，不代表已對外開放。</p>
+   <h1>個人探索與對話報告</h1><p>{demo?'虛構示範資料，只供練習。':'私人分析資料，請確認分享對象。'} 本檔包含完整分析與作答證據，不代表已對外開放。</p>
    {Object.entries(reports).filter(([,r])=>r?.text?.trim()).map(([id,r])=><React.Fragment key={id}><h2>{r.label||id}</h2><p>{r.reviewed?'已人工核對；假說仍須實際驗證。':'待人工核對草稿。'}</p><ReportPreview text={r.text}/></React.Fragment>)}
-   <h2>精簡回饋</h2><p>與完整分析一起核對；不取代完整分析。</p>{SHORT_HEADINGS.map((h,i)=><React.Fragment key={h}><h3>{h}</h3><p>{parts[i]||'尚未提供，待核對。'}</p></React.Fragment>)}
    <h2>作答證據</h2><p>本人自述與假設選擇分開解讀，不以固定選項斷定能力。</p><ReportPreview text={evidence||'未提供作答資料，不補猜。'}/>
   </>);host.append(source);
   const blocks=[];
@@ -58,7 +57,7 @@ export async function downloadAnalysisPdf({reports,parts,evidence,demo,onProgres
    await new Promise(resolve=>setTimeout(resolve,0));
   }
   if(!pdf)throw Error('沒有可匯出的報告。');
-  pdf.setProperties({title:'個人探索與對話報告',subject:'完整分析、精簡回饋與作答證據'});
+  pdf.setProperties({title:'個人探索與對話報告',subject:'完整分析與作答證據'});
   await pdf.save('personality-analysis'+(demo?'-demo':'')+'.pdf',{returnPromise:true});
   return pages.length;
  }finally{host.remove()}
