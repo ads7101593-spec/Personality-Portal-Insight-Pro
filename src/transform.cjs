@@ -6,7 +6,7 @@ module.exports=function(source){
  replace("const counts={disc:","const counts={experience:[partial.rows?.filter(a=>a.reason!==null).length||0,3],disc:");
  // Extend the retained configurator; all eight original module controls stay intact.
  replace("lifeVision: true });\n            const [code", "lifeVision: true, experience: true });\n            const [code");
- replace("const [purpose,setPurpose]=useState('general');","const [purpose,setPurpose]=useState('explore');\n            const [shareLink,setShareLink]=useState(''),[generating,setGenerating]=useState(false);");
+ replace("const [purpose,setPurpose]=useState('general');","const [purpose,setPurpose]=useState('business');\n            const [shareLink,setShareLink]=useState(''),[generating,setGenerating]=useState(false);");
  replace('const generate = () => {','const generate = async () => {\n                if(generating)return;');
  replace('const str = safeEncode(payload); setCode(str);',`const str = safeEncode(payload); setCode(str);
                 try {setGenerating(true);if(HOSTED){const saved=await api('configs','POST',{config:{...payload,encryption:{enabled:false}}});setShareLink(location.origin+location.pathname+'#quiz='+saved.id)}else{setShareLink(location.href.split('#')[0]+'#config='+encodeURIComponent(str))}}catch(e){showToast('離線設定碼已生成，但分享連結建立失敗：'+e.message,'error')}finally{setGenerating(false)}`);

@@ -29,7 +29,7 @@ export function InsightResults({answers:a,config,candidate,Radar,labels,onFeedba
  </section>;
 }
 
-export function SimpleFeedback({answers,candidate,analysis,recordCode,showToast,onLoadReport,demoParts=null,purpose='explore',onPurposeChange=()=>{},deliveryOnly=false,deliverySource=null,hidePromptCopy=false}){
+export function SimpleFeedback({answers,candidate,analysis,recordCode,showToast,onLoadReport,demoParts=null,purpose='business',onPurposeChange=()=>{},deliveryOnly=false,deliverySource=null,hidePromptCopy=false}){
  const setPurpose=v=>onPurposeChange(normalizePurpose(v));
  const [pasted,setPasted]=useState(''),[parts,setParts]=useState(demoParts||['','','']),[record,setRecord]=useState(null),[busy,setBusy]=useState(false),[dirty,setDirty]=useState(false),[editing,setEditing]=useState(false),[pasteOpen,setPasteOpen]=useState(false),[fullReport,setFullReport]=useState(''),[specialist,setSpecialist]=useState('');
  useEffect(()=>{setSpecialist(templatesFor(purpose)[0]?.id||'')},[purpose]);

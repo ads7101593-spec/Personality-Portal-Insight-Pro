@@ -3,7 +3,7 @@ const quote=value=>value==null||value===''?'null':JSON.stringify(String(value));
 const plain=value=>String(value||'').replace(/[\r\n\u0000-\u001f]+/g,' ').trim();
 const safeFile=value=>plain(value).replace(/[<>:"/\\|?*]/g,'_').replace(/[. ]+$/,'').slice(0,60)||'受測者';
 function stableId(value){let h=2166136261;for(const c of value)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(16).padStart(8,'0')}
-export function makeCrmMarkdown({candidate={},answers={},evidence='',reports={},purpose='explore',demo=false,recordCode='',customerId='',personLink='',eventDate=''}){
+export function makeCrmMarkdown({candidate={},answers={},evidence='',reports={},purpose='business',demo=false,recordCode='',customerId='',personLink='',eventDate=''}){
  const date=plain(eventDate),id=plain(customerId),link=plain(personLink);
  if(date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date+'T00:00:00Z'))||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date))throw Error('事件日期無效；不知道日期時請留空。');
  if(link&&!/^\[\[🪴 客戶\/[^[\]|#\\\r\n]+\]\]$/.test(link))throw Error('人物連結請使用 [[🪴 客戶/既有人物檔名]]；尚未確認請留空。');

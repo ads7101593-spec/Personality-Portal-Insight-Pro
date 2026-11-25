@@ -8,10 +8,10 @@ import {PromptBox} from './prompt-box.jsx';
 import {CrmExport} from './crm-export.jsx';
 
 const packId=p=>'FullPack'+p[0].toUpperCase()+p.slice(1);
-const blank=()=>({text:'',reviewed:false,purpose:'explore',updated:0});
+const blank=()=>({text:'',reviewed:false,purpose:'business',updated:0});
 function downloadText(text,name){const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 export function SpecialistWorkbench(props){
- const {answers,candidate,analysis,recordCode,draftIdentity=recordCode,showToast,onLoadReport,demoParts,purpose='explore',onPurposeChange}=props;
+ const {answers,candidate,analysis,recordCode,draftIdentity=recordCode,showToast,onLoadReport,demoParts,purpose='business',onPurposeChange}=props;
  const demo=!!demoParts,[tab,setTab]=useState(demo?'report':'prompt'),[selected,setSelected]=useState(packId(purpose)),[reports,setReports]=useState(()=>demo?Object.fromEntries(Object.entries({FullPackExplore:approvedDemoFullReport,...approvedDemoReports}).map(([id,text])=>[id,{text,reviewed:false,purpose:'explore',updated:0}])):{}),[dirty,setDirty]=useState(false),[busy,setBusy]=useState(false),[preview,setPreview]=useState(demo),[legacy,setLegacy]=useState(''),[expanded,setExpanded]=useState(false),[loading,setLoading]=useState(HOSTED&&!!recordCode&&!demo),[loadFailed,setLoadFailed]=useState(false),[parts,setParts]=useState(demo?approvedDemoFeedback:['','','']),[record,setRecord]=useState(null),[pasted,setPasted]=useState(''),[pasteOpen,setPasteOpen]=useState(!demo);
  const [shortStale,setShortStale]=useState(true);
  const tasks=[{id:packId(purpose),label:'完整分析包（全部適用專項）',text:''},...templatesFor(purpose)];

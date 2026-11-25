@@ -1375,7 +1375,7 @@ const [unlockOpen,setUnlockOpen]=useState(false),[pin,setPin]=useState(''),[pinE
 
             useEffect(()=>{if(!unlockOpen)return;const dialog=document.querySelector('.dialog');const key=e=>trapDialog(e,dialog,()=>setUnlockOpen(false));dialog?.addEventListener('keydown',key);return()=>{dialog?.removeEventListener('keydown',key);document.querySelector('.brand')?.focus();};},[unlockOpen]);
             useEffect(()=>{if(view!=='quiz')return;const guard=e=>{if(!confirm('離開作答頁？未完成草稿只保留在此瀏覽器；無法儲存時會遺失。')){e.preventDefault();e.stopPropagation();}};const nav=document.querySelectorAll('.topbar button,.brand');nav.forEach(el=>el.addEventListener('click',guard,true));return()=>nav.forEach(el=>el.removeEventListener('click',guard,true));},[view]);
-            const handleLogoClick = () => {const next=godModeClicks+1;setGodModeClicks(next);if(next>=5){setGodModeClicks(0);if(isGodMode)setView('workspace');else {setPin('');setPinError('');setUnlockOpen(true);}}};
+            const handleLogoClick = () => {const next=godModeClicks+1;setGodModeClicks(next);if(next>=5){setGodModeClicks(0);if(isGodMode)setView('workspace');else {setIsGodMode(true);setView('workspace');setInputCode('');showToast('分析師模式已開啟','success');}}};
             const handleCodeSubmit = async () => {
                 if(decodeBusy)return;
                 if (!inputCode.trim()) { showToast('請輸入代碼','error'); return; }

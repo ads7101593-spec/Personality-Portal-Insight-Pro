@@ -2,8 +2,8 @@ module.exports=function(source){
  function r(a,b){if(!source.includes(a))throw Error('V5 missing anchor: '+a.slice(0,90));source=source.replace(a,b)}
  source="import {BlueLanding as CakapLanding} from './blue-landing.jsx';\nimport {StudioFrame,RecordsDashboard as ServerRecords} from './design-v5.jsx';\nimport {SpecialistWorkbench} from './specialist-workbench.jsx';\nimport {wrapSpecialist,normalizePurpose} from './prompt-policy.js';\n"+source;
  r('FeedbackPage,ServerRecords,createPrompt','FeedbackPage,createPrompt');
- r("const [isDemo,setIsDemo]=useState(false);", "const [isDemo,setIsDemo]=useState(false),[studioSection,setStudioSection]=useState('results'),[analysisPurpose,setAnalysisPurpose]=useState('explore'),[legacyToolsMounted,setLegacyToolsMounted]=useState(false);\n            useEffect(()=>{setAnalysisPurpose(normalizePurpose(quizConfig?.purpose));setStudioSection('results');setLegacyToolsMounted(false)},[quizConfig]);");
- r("duration, initialReport='' })", "duration, initialReport='', sharedPurpose='explore',onPurposeChange=()=>{} })");
+ r("const [isDemo,setIsDemo]=useState(false);", "const [isDemo,setIsDemo]=useState(false),[studioSection,setStudioSection]=useState('results'),[analysisPurpose,setAnalysisPurpose]=useState('business'),[legacyToolsMounted,setLegacyToolsMounted]=useState(false);\n            useEffect(()=>{setAnalysisPurpose(normalizePurpose(quizConfig?.purpose));setStudioSection('results');setLegacyToolsMounted(false)},[quizConfig]);");
+ r("duration, initialReport='' })", "duration, initialReport='', sharedPurpose='business',onPurposeChange=()=>{} })");
  r("const [perspective,setPerspective]=useState(config.purpose==='business'?'business':'general');", "const perspective=normalizePurpose(sharedPurpose),setPerspective=onPurposeChange;");
  r("useEffect(()=>{if(initialReport){setAI(initialReport);setReviewState('AI 解讀草稿')}},[initialReport]);", "useEffect(()=>{setAI(initialReport);setReviewState(initialReport?'AI 解讀草稿':'尚無解讀')},[initialReport]);");
  r('const groups={general:generalButtons,business:businessButtons};','const groups={explore:generalButtons,general:generalButtons,business:businessButtons};');
