@@ -2,7 +2,7 @@
 
 個人探索與職涯對話工具。沿用原有完整問卷架構，整合日常處事的三個問題、完整專項 AI 提示詞、人工核對及報告匯出。
 
-正式網址：<https://koraner.github.io/Personality-Portal-Insight-Pro/>
+正式網址：<https://ads7101593-spec.github.io/Personality-Portal-Insight-Pro/>
 
 ## 這一版提供什麼
 
