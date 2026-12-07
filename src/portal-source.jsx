@@ -13,16 +13,16 @@
 
         // --- DATA & CONSTANTS ---
         const DISC_QUESTIONS = [
-            { id: 1, q: "在同事、朋友眼中您是一位？", options: [{ type: "D", text: "積極、熱情、有行動力的人" }, { type: "I", text: "活潑、開朗、風趣幽默的人" }, { type: "S", text: "忠誠、隨和、容易相處的人" }, { type: "C", text: "謹慎、冷靜、注意細節的人" }] },
-            { id: 2, q: "您喜歡看哪一類型的雜誌？", options: [{ type: "D", text: "管理、財經、趨勢類" }, { type: "I", text: "旅遊、美食、時尚類" }, { type: "S", text: "心靈、散文、家庭類" }, { type: "C", text: "科技、專業、藝術類" }] },
-            { id: 3, q: "您做決策的方式？", options: [{ type: "D", text: "希望能立即有效" }, { type: "I", text: "感覺重於一切" }, { type: "S", text: "有時間考慮或尋求他人意見" }, { type: "C", text: "要有詳細的資料評估" }] },
+            { id: 1, q: "在同事、朋友眼中你是一位？", options: [{ type: "D", text: "積極、熱情、有行動力的人" }, { type: "I", text: "活潑、開朗、風趣幽默的人" }, { type: "S", text: "忠誠、隨和、容易相處的人" }, { type: "C", text: "謹慎、冷靜、注意細節的人" }] },
+            { id: 2, q: "你喜歡看哪一類型的雜誌？", options: [{ type: "D", text: "管理、財經、趨勢類" }, { type: "I", text: "旅遊、美食、時尚類" }, { type: "S", text: "心靈、散文、家庭類" }, { type: "C", text: "科技、專業、藝術類" }] },
+            { id: 3, q: "你做決策的方式？", options: [{ type: "D", text: "希望能立即有效" }, { type: "I", text: "感覺重於一切" }, { type: "S", text: "有時間考慮或尋求他人意見" }, { type: "C", text: "要有詳細的資料評估" }] },
             { id: 4, q: "職務上哪種工作是我最擅長的？", options: [{ type: "D", text: "以目標為導向，不畏艱難" }, { type: "I", text: "良好溝通，建立關係" }, { type: "S", text: "專注執行，穩定支持" }, { type: "C", text: "分析規劃，建立標準" }] },
-            { id: 5, q: "遇到壓力時，您通常會？", options: [{ type: "D", text: "面對挑戰，直接反擊" }, { type: "I", text: "尋求他人認同或抒發情緒" }, { type: "S", text: "忍耐吞聲，維持和平" }, { type: "C", text: "退縮思考，分析原因" }] },
+            { id: 5, q: "遇到壓力時，你通常會？", options: [{ type: "D", text: "面對挑戰，直接反擊" }, { type: "I", text: "尋求他人認同或抒發情緒" }, { type: "S", text: "忍耐吞聲，維持和平" }, { type: "C", text: "退縮思考，分析原因" }] },
             { id: 6, q: "與同事、朋友之間的相處？", options: [{ type: "D", text: "以公事為主，很少談到個人生活" }, { type: "I", text: "重視氣氛，能夠帶動團隊情趣" }, { type: "S", text: "良好的傾聽者，對人態度溫和友善" }, { type: "C", text: "被動，不會主動與人建立關係" }] },
-            { id: 7, q: "您希望別人如何與您溝通？", options: [{ type: "D", text: "直接講重點，不要拐彎抹角" }, { type: "I", text: "輕鬆，不要太嚴肅" }, { type: "S", text: "不要一次說太多，要給予明確的支持" }, { type: "C", text: "凡是說清楚，講明白" }] },
-            { id: 8, q: "要完成一件事情時，您最在意的部份是？", options: [{ type: "D", text: "效果是否有達到" }, { type: "I", text: "過程是否快樂" }, { type: "S", text: "前後是否有改變" }, { type: "C", text: "流程是否正確" }] },
-            { id: 9, q: "您希望別人如何看待您？", options: [{ type: "D", text: "能力強，有影響力" }, { type: "I", text: "受歡迎，有人緣" }, { type: "S", text: "好相處，可信賴" }, { type: "C", text: "專業，有深度" }] },
-            { id: 10, q: "對於變動的環境，您的反應是？", options: [{ type: "D", text: "視為機會，主動出擊" }, { type: "I", text: "能夠適應，只要有趣" }, { type: "S", text: "感到不安，需要時間調適" }, { type: "C", text: "分析利弊，謹慎應對" }] }
+            { id: 7, q: "你希望別人如何與你溝通？", options: [{ type: "D", text: "直接講重點，不要拐彎抹角" }, { type: "I", text: "輕鬆，不要太嚴肅" }, { type: "S", text: "不要一次說太多，要給予明確的支持" }, { type: "C", text: "凡是說清楚，講明白" }] },
+            { id: 8, q: "要完成一件事情時，你最在意的部份是？", options: [{ type: "D", text: "效果是否有達到" }, { type: "I", text: "過程是否快樂" }, { type: "S", text: "前後是否有改變" }, { type: "C", text: "流程是否正確" }] },
+            { id: 9, q: "你希望別人如何看待你？", options: [{ type: "D", text: "能力強，有影響力" }, { type: "I", text: "受歡迎，有人緣" }, { type: "S", text: "好相處，可信賴" }, { type: "C", text: "專業，有深度" }] },
+            { id: 10, q: "對於變動的環境，你的反應是？", options: [{ type: "D", text: "視為機會，主動出擊" }, { type: "I", text: "能夠適應，只要有趣" }, { type: "S", text: "感到不安，需要時間調適" }, { type: "C", text: "分析利弊，謹慎應對" }] }
         ];
 
         const VALUES_DEFINITIONS = [
@@ -43,7 +43,7 @@
 
         const OUTCOMES_ITEMS = [
             { id: "O1", term: "獨立", desc: "依照自己的意願運作自己的業務，做自己的老闆。", questions: ["• 你曾感到被限制？", "• 你覺得被規定和繁瑣手續打敗嗎？", "• 你是否經常與主管意見不同？"] },
-            { id: "O2", term: "受肯定", desc: "工作表現優良，能得到別人的讚賞，如在公開場合或演講中被表揚。", questions: ["• 「贏」對您而言有多重要？", "• 當別人獲得肯定時，你的感覺如何？", "• 為了贏得肯定，你會全力以赴嗎？"] },
+            { id: "O2", term: "受肯定", desc: "工作表現優良，能得到別人的讚賞，如在公開場合或演講中被表揚。", questions: ["• 「贏」對你而言有多重要？", "• 當別人獲得肯定時，你的感覺如何？", "• 為了贏得肯定，你會全力以赴嗎？"] },
             { id: "O3", term: "成就感", desc: "這種感覺來自於你成功的完成工作，克服了阻礙且達到目標。", questions: ["• 你的表現與你所付出的努力相當嗎？", "• 當你完成一項工作時心中的感覺如何？", "• 你為自己設立什麼樣的目標？"] },
             { id: "O4", term: "休閒時間", desc: "休閒時間對你而言是非常必要的嗎？你能依自己的意願自由運用時間，並從中獲得樂趣。", questions: ["• 休閒時間對你而言是非常必要的嗎？", "• 你能從休閒時間中獲得很大樂趣嗎？", "• 你真的很喜歡休閒時間嗎？"] },
             { id: "O5", term: "權力", desc: "是一種掌握自己亦掌握別人命運的感覺，是一種可以指導別人行為，具備影響力的感覺。", questions: ["• 你感到已掌握了自己的命運嗎？", "• 別人常會來詢問你或等待你的指示嗎？", "• 你是否在做一些自己不想做的事？"] },
@@ -264,14 +264,29 @@
             const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
             return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:210000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
         };
+        // 短代碼：把未加密的結果代碼壓縮後再交付（前綴 PZ1.），舊格式仍可讀取。
+        const streamBytes = async (bytes,stream) => { const w=stream.writable.getWriter(); w.write(bytes); w.close(); return new Uint8Array(await new Response(stream.readable).arrayBuffer()); };
+        const packCode = async legacy => {
+            if (typeof CompressionStream!=='function') return legacy;
+            try { const packed='PZ1.'+bytesToBase64(await streamBytes(base64ToBytes(legacy),new CompressionStream('deflate-raw'))); return packed.length<legacy.length?packed:legacy; }
+            catch (_) { return legacy; }
+        };
+        const unpackCode = async text => {
+            const clean=String(text||'').replace(/\s+/g,'');
+            if (!clean.startsWith('PZ1.')) return clean;
+            if (typeof DecompressionStream!=='function') throw new Error('此瀏覽器版本無法讀取短代碼，請改用新版 Chrome、Edge 或 Safari');
+            try { return bytesToBase64(await streamBytes(base64ToBytes(clean.slice(4)),new DecompressionStream('deflate-raw'))); }
+            catch (_) { throw new Error('代碼不完整或已損壞，請對方重新複製整段代碼'); }
+        };
         const createResultCode = async (payload,password='') => {
-            if (!password) return safeEncode(payload);
+            if (!password) return packCode(safeEncode(payload));
             const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
             const key=await deriveKey(password,salt);
             const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(compress(payload))));
             return bytesToBase64(new TextEncoder().encode(JSON.stringify({v:2,algo:'aes',kdf:'PBKDF2-SHA256',iterations:210000,salt:bytesToBase64(salt),iv:bytesToBase64(iv),ct:bytesToBase64(new Uint8Array(ct))})));
         };
         const decodeResultCode = async (text,password='') => {
+            text=await unpackCode(text);
             const envelope=safeDecode(text);
             if (!envelope) throw new Error('無效的代碼格式');
             if (envelope.algo !== 'aes') return envelope;
@@ -478,8 +493,8 @@
             return (
                 <div className="space-y-6 animate-fade-in">
                     <div className="bg-indigo-50 border-l-4 border-indigo-500 p-4 text-indigo-900 font-bold text-sm">
-                        請從以下列表中，勾選出您期許自己 <span className="bg-indigo-200 px-1 rounded text-black">「10 年後能擁有」</span> 的生活樣貌。
-                        <div className="mt-1 text-indigo-700 text-xs">(請精挑細選出對您而言 <strong>最重要</strong> 的項目)</div>
+                        請從以下列表中，勾選出你期許自己 <span className="bg-indigo-200 px-1 rounded text-black">「10 年後能擁有」</span> 的生活樣貌。
+                        <div className="mt-1 text-indigo-700 text-xs">(請精挑細選出對你而言 <strong>最重要</strong> 的項目)</div>
                     </div>
                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                         {LIFE_VISION_ITEMS.map(item => (
@@ -505,7 +520,7 @@
                 const toggle = (id) => { if (top3.includes(id)) setTop3(top3.filter(x => x !== id)); else if (top3.length < 3) setTop3([...top3, id]); };
                 return (
                 <div className="space-y-6 animate-fade-in">
-                    {initialDraft.error&&<p role="alert">{initialDraft.error}</p>}<div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">階段一：請閱讀定義，並選出您認為「最重要」的 3 項。</div>
+                    {initialDraft.error&&<p role="alert">{initialDraft.error}</p>}<div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">階段一：請閱讀定義，並選出你認為「最重要」的 3 項。</div>
                     <div className={`grid grid-cols-1 ${'md:grid-cols-2'} gap-4`}>
                     {VALUES_DEFINITIONS.map(d => (
                         <div key={d.id} role="checkbox" tabIndex={0} aria-checked={top3.includes(d.id)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(d.id);}}} onClick={() => toggle(d.id)} className={`p-5 rounded-lg border cursor-pointer transition-all flex justify-between items-start  ${top3.includes(d.id) ? 'border-slate-800 bg-gray-50 shadow-sm' : 'border-gray-200 hover:bg-gray-50'}`}>
@@ -527,7 +542,7 @@
             return (
                 <div className="max-w-xl mx-auto text-center space-y-8 py-8 animate-fade-in">
                 <div className="inline-block px-4 py-1 bg-gray-100 rounded-full text-xs font-bold text-slate-500 tracking-wide">題數 {idx + 1} / {VALUES_PAIRS.length}</div>
-                <h3 className="text-2xl font-black text-slate-900">您認為哪一項較符合您的價值觀？</h3>
+                <h3 className="text-2xl font-black text-slate-900">哪一項比較符合你的價值觀？</h3>
                 <div className="grid grid-cols-1 gap-6">
                     <button onClick={() => choose(pair.A)} className={`p-8 border border-gray-200 rounded-lg hover:border-slate-400 hover:bg-gray-50 transition-all text-2xl font-extrabold text-slate-700 hover:text-slate-900 shadow-sm hover:shadow-md `}>{pair.A}</button>
                     <div className="text-slate-300 font-extrabold text-sm tracking-widest">OR</div>
@@ -540,6 +555,9 @@
         function OutcomesModule({ onFinish, isLastStep, initialDraft={}, onPartial=()=>{} }) {
             const [pool, setPool] = useState(initialDraft.pool ?? OUTCOMES_ITEMS);
             const [ranked, setRanked] = useState(initialDraft.ranked ?? []);
+            const [dragId, setDragId] = useState(null);
+            const listRef = useRef(null), rankedRef = useRef(ranked);
+            rankedRef.current = ranked;
             useEffect(()=>onPartial({pool,ranked}),[pool,ranked]);
             const add = (item) => { setRanked([...ranked, item]); setPool(pool.filter(i => i.id !== item.id)); };
             const remove = (item) => { setPool([...pool, item].sort((a, b) => parseInt(a.id.substring(1)) - parseInt(b.id.substring(1)))); setRanked(ranked.filter(i => i.id !== item.id)); };
@@ -547,57 +565,65 @@
                 if ((dir === -1 && idx === 0) || (dir === 1 && idx === ranked.length - 1)) return;
                 const copy = [...ranked]; const temp = copy[idx]; copy[idx] = copy[idx + dir]; copy[idx + dir] = temp; setRanked(copy);
             };
+            // 拖曳排序：按住左邊的把手上下拖，手指經過哪一列就換到那一列。
+            const dragStart = (e, item) => { e.preventDefault(); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} setDragId(item.id); };
+            const dragMove = (e) => {
+                if (!dragId || !listRef.current) return;
+                const rows = [...listRef.current.querySelectorAll('[data-rank-row]')];
+                let target = rows.findIndex(r => { const b = r.getBoundingClientRect(); return e.clientY >= b.top && e.clientY <= b.bottom; });
+                if (target < 0 && rows.length) target = e.clientY < rows[0].getBoundingClientRect().top ? 0 : rows.length - 1;
+                const list = rankedRef.current, from = list.findIndex(i => i.id === dragId);
+                if (from < 0 || target < 0 || from === target) return;
+                const copy = [...list]; const [moved] = copy.splice(from, 1); copy.splice(target, 0, moved); setRanked(copy);
+                if (e.clientY < 90) window.scrollBy(0, -14); else if (e.clientY > window.innerHeight - 90) window.scrollBy(0, 14);
+            };
+            const dragEnd = () => setDragId(null);
 
             return (
-                <div className="space-y-6 animate-fade-in flex flex-col h-full">
-                <div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">請將左側項目點擊加入右側，並透過箭頭調整排序（越上方越重要）。需完成所有排序。</div>
-                
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 relative z-10">
-                    <div className={`bg-gray-50 rounded-lg ${'p-4'} flex flex-col h-[45vh] min-h-[350px] max-h-[500px] border border-gray-200 shadow-inner`}>
-                    <div className="text-xs font-bold text-slate-400 uppercase tracking-widest text-center mb-3">待選項目 ({pool.length})</div>
-                    <div className="overflow-y-auto flex-1 space-y-3 pr-2 custom-scroller">
+                <div className="space-y-5 animate-fade-in rank-module">
+                <div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">從你覺得「最重要」的開始，一個一個點，點到的會依序排進下面的名次。12 項都排完後，可以按住 ☰ 上下拖曳，或用箭頭微調。</div>
+
+                {pool.length > 0 && <div className="rank-pool">
+                    <div className="rank-title">還沒排的項目（{pool.length}）· 點一下加入</div>
+                    <div className="space-y-2">
                         {pool.map(item => (
-                        <div key={item.id} role="button" tabIndex={0} aria-label={'加入排序：'+item.term} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add(item);}}} onClick={() => add(item)} className={`bg-white p-4 rounded-md shadow-sm border border-gray-200 cursor-pointer hover:border-emerald-400 hover:shadow-md transition-all group `}>
-                            <div className="flex justify-between items-center mb-2">
-                                <span className="text-base font-extrabold text-slate-800 group-hover:text-emerald-700">{item.term}</span>
-                                <Plus size={20} className={`text-slate-300 group-hover:text-emerald-500 `}/>
+                        <div key={item.id} role="button" tabIndex={0} aria-label={'加入排序：'+item.term} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();add(item);}}} onClick={() => add(item)} className="rank-pool-item group cursor-pointer">
+                            <div className="flex justify-between items-center gap-3">
+                                <span className="text-base font-extrabold text-slate-800">{item.term}</span>
+                                <Plus size={20} className="text-slate-400 shrink-0"/>
                             </div>
-                            <p className="text-xs font-bold text-slate-600 leading-relaxed mb-3">{item.desc}</p>
-                            {/* 思考問題區塊 */}
+                            <p className="text-sm font-bold text-slate-600 leading-relaxed mt-1">{item.desc}</p>
                             {item.questions && item.questions.length > 0 && (
-                                <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
-                                    <div className="text-[11px] font-black text-slate-500 mb-1">思考問題：</div>
-                                    <ul className="space-y-1">
-                                        {item.questions.map((q, qIdx) => (
-                                            <li key={qIdx} className="text-[11px] font-bold text-slate-600 leading-tight">{q}</li>
-                                        ))}
-                                    </ul>
-                                </div>
+                                <details className="rank-hint" onClick={e=>e.stopPropagation()} onKeyDown={e=>e.stopPropagation()}>
+                                    <summary>想一想</summary>
+                                    <ul>{item.questions.map((q, qIdx) => (<li key={qIdx}>{q}</li>))}</ul>
+                                </details>
                             )}
                         </div>
                         ))}
                     </div>
-                    </div>
-                    
-                    <div className={`bg-white rounded-lg ${'p-4'} flex flex-col h-[45vh] min-h-[350px] max-h-[500px] border-2 border-slate-100 shadow-lg`}>
-                    <div className="text-xs font-bold text-slate-500 uppercase tracking-widest text-center mb-3">您的排序 (Top 1 最重要)</div>
-                    <div className="overflow-y-auto flex-1 space-y-2 pr-2 custom-scroller">
+                </div>}
+
+                <div className="rank-result">
+                    <div className="rank-title">你的排序（第 1 名最重要）· 已排 {ranked.length} / {OUTCOMES_ITEMS.length}</div>
+                    {ranked.length === 0 && <p className="rank-empty">還沒有排任何一項，先從上面點一個你最重視的。</p>}
+                    <div ref={listRef} className="space-y-2">
                         {ranked.map((item, i) => (
-                        <div key={item.id} className={`bg-slate-50 ${'p-3'} rounded-md border border-slate-200 flex items-center gap-3 animate-fade-in`}>
-                            <div className={`w-8 h-8 rounded flex items-center justify-center font-black text-sm shrink-0 ${i < 3 ? 'bg-slate-800 text-white' : 'bg-white text-slate-500 border border-gray-200'}`}>{i + 1}</div>
-                            <div className="flex-1"><span className={`text-sm font-extrabold text-slate-800 block`}>{item.term}</span></div>
-                            <div className={`flex ${'gap-1'} shrink-0`}>
-                                <button aria-label={'上移：'+item.term} onClick={() => move(i, -1)} className={'p-1 hover:bg-white rounded text-slate-400 hover:text-slate-800'}><ChevronUp size={18}/></button>
-                                <button aria-label={'下移：'+item.term} onClick={() => move(i, 1)} className={'p-1 hover:bg-white rounded text-slate-400 hover:text-slate-800'}><ChevronDown size={18}/></button>
-                                <button aria-label={'移除：'+item.term} onClick={() => remove(item)} className={'p-1 hover:bg-red-50 rounded text-slate-300 hover:text-red-500 ml-1'}><X size={18}/></button>
-                            </div>
+                        <div key={item.id} data-rank-row={item.id} className={'rank-row'+(dragId===item.id?' dragging':'')}>
+                            <span className="rank-handle" role="presentation" title="按住拖曳" onPointerDown={e=>dragStart(e,item)} onPointerMove={dragMove} onPointerUp={dragEnd} onPointerCancel={dragEnd}>☰</span>
+                            <span className={'rank-no'+(i < 3 ? ' top' : '')}>{i + 1}</span>
+                            <span className="rank-term">{item.term}</span>
+                            <span className="rank-actions">
+                                <button type="button" aria-label={'上移：'+item.term} disabled={i===0} onClick={() => move(i, -1)}><ChevronUp size={20}/></button>
+                                <button type="button" aria-label={'下移：'+item.term} disabled={i===ranked.length-1} onClick={() => move(i, 1)}><ChevronDown size={20}/></button>
+                                <button type="button" aria-label={'移除：'+item.term} className="rank-remove" onClick={() => remove(item)}><X size={18}/></button>
+                            </span>
                         </div>
                         ))}
                     </div>
-                    </div>
                 </div>
-                
-                <div className="pt-4 relative z-20">
+
+                <div className="pt-2">
                     <button  onClick={() => onFinish(ranked)} className="w-full btn-prominent py-4 text-lg shadow-lg">{isLastStep ? "完成測驗" : "下一步"}</button>
                 </div>
                 </div>
@@ -611,8 +637,8 @@
             const toggle = (t) => {setNone(false);if (checked.includes(t)) setChecked(checked.filter(x => x !== t)); else setChecked([...checked, t]); };
             return (
                 <div className="space-y-8 animate-fade-in">
-                <div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">請勾選您認為您具備的特質。</div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">請勾選你認為自己具備的特質（可以複選）。</div>
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 traits-grid">
                     {TRAITS_LIST.map(t => (
                     <label key={t} className={`flex items-center gap-3 ${'p-4'} rounded-lg border cursor-pointer transition-all select-none ${checked.includes(t) ? 'border-slate-800 bg-gray-50 shadow-sm' : 'border-gray-200 hover:border-slate-300 bg-white'}`}>
                         <input type="checkbox" className="sr-only" checked={checked.includes(t)} onChange={() => toggle(t)} />
@@ -685,7 +711,7 @@
             const toggle = (i) => {setNone(false);if(selected.includes(i)) setSelected(selected.filter(x=>x!==i)); else setSelected([...selected, i]); };
             return (
                 <div className="space-y-8 animate-fade-in">
-                <div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">請勾選您感興趣或喜歡的活動 (可多選)。</div>
+                <div className="bg-slate-50 border-l-4 border-slate-600 p-4 text-slate-700 font-bold text-sm">請勾選你感興趣或喜歡的活動（可以複選）。</div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                     {HOLLAND_ACTIVITIES.map((act, i) => (
                     <div key={i} role="checkbox" tabIndex={0} aria-checked={selected.includes(i)} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle(i);}}} onClick={() => toggle(i)} className={`${'p-4'} border rounded-lg cursor-pointer flex items-center justify-between transition-colors ${selected.includes(i) ? 'border-slate-800 bg-gray-50' : 'border-gray-200 hover:bg-gray-50 bg-white'}`}>
@@ -1426,7 +1452,7 @@ const [unlockOpen,setUnlockOpen]=useState(false),[pin,setPin]=useState(''),[pinE
                     {view === 'setup' && isGodMode && <QuizConfigurator showToast={showToast} onGenerate={() => {}} />}
                     
 {view==='candidate-info'&&<div className="entry"><div className="eyebrow">BEFORE YOU BEGIN</div><h2>留一點時間，<br/>給平常的自己。</h2><p className="lead muted">請依照日常反應作答；DISC 理想段請依照理想中的自己回答。</p><div className="prep-list"><div className="prep-row"><span>本次評測</span><strong>{quizConfig.modules.length} 個模組</strong></div><div className="prep-row"><span>完成後</span><span>將結果代碼交給分析師</span></div></div><label htmlFor="person">顯示名稱</label><input id="person" type="text" value={candidateInfo.name} onChange={e=>setCandidateInfo({...candidateInfo,name:e.target.value})}/><label htmlFor="dob">出生年月日</label><input id="dob" type="date" value={candidateInfo.dob} onChange={e=>setCandidateInfo({...candidateInfo,dob:e.target.value})}/><label className="check"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/><span>我了解評測不是心理診斷；逐題作答草稿只在此瀏覽器保存，不會上傳；共用裝置請完成或清除草稿，完成後請手動交付代碼。</span></label><button className="primary" onClick={()=>{if(!consent||!candidateInfo.name||!candidateInfo.dob){showToast('請完整填寫資料並確認說明','error');return;}setView('quiz');}}>開始測驗</button></div>}
-{view==='finish'&&<div className="complete"><div className="eyebrow">ASSESSMENT COMPLETE</div><h1>你的回答，<br/>已準備好交付。</h1><p className="lead">下一步，將結果代碼傳給分析師。<br/>完整解讀將由分析師另行提供。</p><div className="codebox break-all">{inputCode}</div><div className="row"><button className="primary" onClick={()=>handleCopyText(inputCode,()=>showToast('已複製','success'),()=>showToast('請手動複製','error'))}>複製代碼</button><button className="secondary" onClick={copyAndClose}>複製代碼並關閉網頁</button></div>{closeNotice&&<p role="status">{closeNotice}</p>}<footer>不在受測端呈現分數。關閉前請確認已交付代碼。</footer></div>}
+{view==='finish'&&<div className="complete"><div className="eyebrow">ASSESSMENT COMPLETE</div><h1>你的回答，<br/>已準備好交付。</h1><p className="lead">最後一步：把下面這段結果代碼，整段傳給邀請你填寫的人。<br/>完整解讀會由對方另外提供。</p><div className="codebox break-all">{inputCode}</div><p className="small muted">代碼共 {inputCode.length.toLocaleString()} 個字，可以整段貼進 LINE 或 Email，請不要刪改。</p><div className="row">{typeof navigator!=='undefined'&&typeof navigator.share==='function'&&<button className="primary" onClick={()=>navigator.share({text:inputCode}).catch(()=>{})}>分享給邀請者（LINE 等）</button>}<button className="primary" onClick={()=>handleCopyText(inputCode,()=>showToast('已複製，請貼到 LINE 傳給邀請者','success'),()=>showToast('請手動複製','error'))}>複製代碼</button><button className="secondary" onClick={copyAndClose}>複製代碼並關閉網頁</button></div>{closeNotice&&<p role="status">{closeNotice}</p>}<footer>這裡不會顯示分數。關閉網頁前，請先確認代碼已經傳出去。</footer></div>}
                     {/* --- STANDARD MODE: TUTORIAL --- */}
                     {view === 'tutorial' && (
                     <div className="bg-white p-8 rounded-xl shadow-lg border border-gray-200 max-w-3xl mx-auto animate-fade-in">

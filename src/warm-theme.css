@@ -38,3 +38,30 @@ body :is(input[type=radio],input[type=checkbox]){accent-color:#80553e}
 .delivery-notice{border-color:#bc9873!important;color:#806b57!important}.specialist-report{background:#fffdf9!important;border-color:#e2d5c4!important}.specialist-report strong{color:#775032!important}.specialist-report blockquote{background:#f3eadc!important;border-color:#b38a60!important}.report-table-wrap th{background:#f1e6d7!important}.report-table-wrap :is(th,td){border-color:#dfcfbc!important}.report-table-wrap table{font-size:14px!important}
 @media(max-width:1100px){.warm-notes,.warm-landing>footer{margin-left:5vw;margin-right:5vw}.warm-hero{gap:40px}.warm-notes{grid-template-columns:1fr 1fr 1fr}.warm-notes>h2{grid-column:1/-1}}
 @media(max-width:700px){.topbar{padding:20px 24px!important}.topbar .brand h1{font-size:18px!important}.warm-hero{grid-template-columns:1fr;gap:36px;padding:42px 24px 35px}.warm-copy h1{font-size:33px;line-height:1.6!important}.warm-label{font-size:13px;margin-bottom:20px}.warm-intro{font-size:16px}.warm-aside{border-radius:4px;flex-direction:row;text-align:left;padding:20px 15px;gap:10px}.warm-object{width:100px;flex:0 0 100px}.warm-aside-copy{text-align:left;margin:0}.warm-aside-copy h2{font-size:16px}.warm-aside-copy p{font-size:13px}.warm-notes{grid-template-columns:1fr;gap:23px;margin:0 24px;padding:28px 0}.warm-notes>h2{grid-column:auto}.warm-notes h3{font-size:16px;margin-bottom:7px}.warm-notes p{font-size:14px}.warm-landing>footer{margin:0 24px;flex-direction:column;align-items:flex-start;gap:8px;font-size:12px}.page :is(input,textarea,select){font-size:16px!important}.workbench-heading h2,.insight-result-title h2{font-size:24px!important}.workbench-editor textarea,.prompt-box textarea{font-size:16px!important}}
+
+/* v8.2 手機作答：排名、特質、提示 */
+.rank-module .rank-title{font-size:13px;font-weight:800;color:#7a6452;letter-spacing:.04em;margin:0 0 10px}
+.rank-module .rank-pool,.rank-module .rank-result{border:1px solid #e3d8c9;border-radius:14px;padding:14px;background:#fbf8f2}
+.rank-module .rank-result{background:#fff}
+.rank-module .rank-pool-item{background:#fff;border:1px solid #ddcfbe;border-radius:12px;padding:12px 14px;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.rank-module .rank-pool-item:active{background:#f0e5d7;border-color:#9a7153}
+.rank-module .rank-hint{margin-top:8px;font-size:13px;color:#6b5a4b}
+.rank-module .rank-hint summary{cursor:pointer;display:inline-block;padding:4px 10px;border:1px solid #e3d8c9;border-radius:20px;font-weight:700;list-style:none}
+.rank-module .rank-hint summary::-webkit-details-marker{display:none}
+.rank-module .rank-hint ul{margin:8px 0 0;padding:0;list-style:none;line-height:1.8;font-weight:600}
+.rank-module .rank-empty{font-size:14px;color:#9a8b7c;margin:4px 0 0}
+.rank-module .rank-row{display:flex;align-items:center;gap:10px;background:#f6f1e9;border:1px solid #e3d8c9;border-radius:12px;padding:8px 8px 8px 4px;min-height:52px}
+.rank-module .rank-row.dragging{background:#f0e5d7;border-color:#9a7153;box-shadow:0 6px 18px #5a3d2422}
+.rank-module .rank-handle{flex:0 0 36px;height:40px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#9a8b7c;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rank-module .rank-no{flex:0 0 30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;background:#fff;border:1px solid #ddcfbe;color:#6b5a4b}
+.rank-module .rank-no.top{background:#7a4f38;border-color:#7a4f38;color:#fff}
+.rank-module .rank-term{flex:1 1 auto;min-width:0;font-weight:800;font-size:16px;color:#3d3026;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-module .rank-actions{flex:0 0 auto;display:flex;gap:2px}
+.rank-module .rank-actions button{width:38px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#7a6452;background:transparent;border:0;padding:0}
+.rank-module .rank-actions button:disabled{opacity:.25}
+.rank-module .rank-actions button:active{background:#fff}
+.rank-module .rank-actions .rank-remove{color:#b08a7a}
+.part-note{font-weight:700;line-height:1.8}
+.part-note.ideal{background:#f0e5d7;border-left:4px solid #9a7153;padding:10px 14px;border-radius:0 10px 10px 0}
+@media(max-width:640px){.traits-grid label{padding:10px 8px!important;gap:8px!important;align-items:flex-start}.traits-grid label span{font-size:14px!important;line-height:1.5}.traits-grid label>div{flex:0 0 20px;margin-top:1px}}
+@media(max-width:640px){.rank-module .rank-pool,.rank-module .rank-result{padding:0;border:0;background:transparent}.rank-module .rank-row{gap:6px;padding:6px 4px 6px 0}.rank-module .rank-handle{flex-basis:28px}.rank-module .rank-no{flex-basis:28px;height:28px}.rank-module .rank-actions{gap:0}.rank-module .rank-actions button{width:32px}.rank-module .rank-term{white-space:normal;line-height:1.35}}
