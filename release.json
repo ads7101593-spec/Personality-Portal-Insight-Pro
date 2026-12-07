@@ -4,8 +4,8 @@
   "sourceBaselineCommit": "2c430177426197f484238a6f1573236b74f4df92",
   "mode": "static-browser-local",
   "index": {
-    "bytes": 1633782,
-    "sha256": "a4acafa17e27dd20758f9a7fd05c2bcb7dde39f804de4e5a84676074c61cd1c7"
+    "bytes": 1636894,
+    "sha256": "bc547aeeb13a27bc099f25cba8bdc81a8e49e225fd3249800ca2a06322298522"
   },
   "included": [
     "Original eight questionnaire modules",

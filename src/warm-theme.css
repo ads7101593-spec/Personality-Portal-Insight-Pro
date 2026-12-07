@@ -66,3 +66,10 @@ body :is(input[type=radio],input[type=checkbox]){accent-color:#80553e}
 @media(max-width:640px){.traits-grid label{padding:10px 8px!important;gap:8px!important;align-items:flex-start}.traits-grid label span{font-size:14px!important;line-height:1.5}.traits-grid label>div{flex:0 0 20px;margin-top:1px}}
 @media(max-width:640px){.rank-module .rank-pool,.rank-module .rank-result{padding:0;border:0;background:transparent}.rank-module .rank-row{gap:6px;padding:6px 4px 6px 0}.rank-module .rank-handle{flex-basis:28px}.rank-module .rank-no{flex-basis:28px;height:28px}.rank-module .rank-actions{gap:0}.rank-module .rank-actions button{width:32px}.rank-module .rank-term{white-space:normal;line-height:1.35}}
 .gender-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}.gender-choices .exp-choice{text-align:center;padding:12px 10px;border:1px solid #ddcfbe;border-radius:12px;font-weight:700;cursor:pointer}
+.rank-module .rank-add{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:#7a4f38;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #5a3d2433}
+.rank-module .rank-pool-item:active .rank-add{background:#5e3b29}
+.quiz-head h2 .part-total{font-size:.55em;font-weight:600;color:#9a8b7c;margin-left:8px}
+.round-gate{padding:8px 0 4px}.round-gate h3{font-size:24px;line-height:1.5;margin:14px 0 10px;font-weight:900;color:#3d3026}
+.round-gate .round-big{font-size:20px;line-height:1.7;margin:0 0 18px;color:#3d3026}.round-gate .round-big strong{background:#f0e5d7;padding:2px 6px;border-radius:6px}
+.round-gate .round-why{background:#fbf8f2;border-left:4px solid #9a7153;border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 22px;line-height:1.9;font-size:16px;color:#554332}.round-gate .round-why p{margin:0 0 6px}
+.part-note.ideal{font-size:17px}
