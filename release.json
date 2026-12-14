@@ -1,11 +1,11 @@
 {
-  "version": "8.2.0",
+  "version": "8.3.0",
   "publishedSite": "https://ads7101593-spec.github.io/Personality-Portal-Insight-Pro/",
   "sourceBaselineCommit": "2c430177426197f484238a6f1573236b74f4df92",
   "mode": "static-browser-local",
   "index": {
-    "bytes": 1636894,
-    "sha256": "bc547aeeb13a27bc099f25cba8bdc81a8e49e225fd3249800ca2a06322298522"
+    "bytes": 1651621,
+    "sha256": "74dbf524c496eca2a43f58e563d307ab343e24d4093d45f86dd8876b1e91a85c"
   },
   "included": [
     "Original eight questionnaire modules",
@@ -21,7 +21,10 @@
     "Short result codes (deflate, PZ1. prefix) that fit one LINE message; legacy codes still open",
     "Mobile ranking: single column, tap to rank, drag handle and arrows",
     "Single-question modules advance automatically; Big Five options carry wording",
-    "Share button on the finish page where the browser supports it"
+    "Share button on the finish page where the browser supports it",
+    "Answer-quality flags: too-fast sections, straight-lining, contradictory Big Five pairs",
+    "Four recent-behaviour questions at the end of the experience section",
+    "Action-gap indicator (real vs ideal style, challenge rank, time-to-start) as an unvalidated interview hypothesis"
   ],
   "cloudPersistence": false,
   "automaticAiCalls": false,

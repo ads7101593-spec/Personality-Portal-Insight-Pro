@@ -1,5 +1,5 @@
 import React,{useEffect,useState} from 'react';
-import {HOSTED,api,copyText,createPrompt,FEEDBACK_HEADINGS,ExperienceEvidence} from './integration.jsx';
+import {HOSTED,api,copyText,createPrompt,FEEDBACK_HEADINGS,ExperienceEvidence,QualityPanel} from './integration.jsx';
 import {PURPOSES,normalizePurpose,templatesFor,wrapSpecialist,makeSpecialistPack,promptRules} from './prompt-policy.js';
 
 function Bars({rows,max=10}){
@@ -14,6 +14,7 @@ export function InsightResults({answers:a,config,candidate,Radar,labels,onFeedba
  return <section className="insight-overview" aria-label="簡潔結果總覽">
   <header className="insight-result-title"><div><p className="eyebrow">RESULTS OVERVIEW</p><h2>性格分析報告</h2><p>{candidate.name} <span className="muted">· {config.modules.length} 個模組</span></p></div><button className="primary" onClick={onFeedback}>AI 解讀與回饋 →</button></header>
   <p className="insight-note">以下是本次作答的整理，不是能力評分或心理診斷。</p>
+  <QualityPanel answers={a}/>
   <div className="overview-filter"><span>全部面向，一起對照。</span><label>顯示範圍<select aria-label="顯示結果範圍" value={active} onChange={e=>setActive(e.target.value)}><option value="all">全部面向</option>{config.modules.map(m=><option key={m} value={m}>{moduleNames[m]}</option>)}</select></label></div><div className="module-explorer overview-all"><div className="module-canvas"><div className="insight-grid">
    {card('disc','1. DISC 風格',<><Bars rows={['D','I','S','C'].map(k=>[k+' '+labels.disc[k].animal,real?.[k]??0])}/>{a.disc?.ideal&&<details open><summary>理想自我與差異</summary><Bars rows={['D','I','S','C'].map(k=>[k+' 理想',a.disc.ideal[k]??0])}/></details>}<p className="muted small">真實自我分數；四項合計 10 分。</p></>)}
    {card('enneagram','2. 九型人格',<><Bars max={2} rows={Object.entries(a.enneagram||{}).sort((x,y)=>Number(x[0])-Number(y[0])).map(([k,v])=>[k+' '+(labels.enneagram[k]?.name||''),v])}/><p className="muted small">每型兩題的自我陳述，不以最高分定型。</p></>)}

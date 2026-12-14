@@ -73,3 +73,9 @@ body :is(input[type=radio],input[type=checkbox]){accent-color:#80553e}
 .round-gate .round-big{font-size:20px;line-height:1.7;margin:0 0 18px;color:#3d3026}.round-gate .round-big strong{background:#f0e5d7;padding:2px 6px;border-radius:6px}
 .round-gate .round-why{background:#fbf8f2;border-left:4px solid #9a7153;border-radius:0 12px 12px 0;padding:14px 18px;margin:0 0 22px;line-height:1.9;font-size:16px;color:#554332}.round-gate .round-why p{margin:0 0 6px}
 .part-note.ideal{font-size:17px}
+.quality-panel{margin:0 0 18px;padding:18px 20px;border:1px solid #e0d5c6;border-radius:14px;background:#fffdf9}.quality-panel h3{margin:0 0 10px;font-size:18px}.quality-panel h4{margin:16px 0 6px;font-size:15px}
+.quality-list,.habit-list{margin:0;padding:0;list-style:none}.quality-list li{padding:8px 12px;margin:0 0 6px;border-radius:8px;line-height:1.6}.quality-list li strong{display:inline-block;margin-right:10px;font-size:13px;padding:1px 8px;border-radius:999px;color:#fff}
+.quality-list li.warn{background:#fbeceb}.quality-list li.warn strong{background:#b3423a}.quality-list li.ask{background:#fbf3df}.quality-list li.ask strong{background:#a8761c}
+.quality-ok{color:#3f7a4d;margin:0}.gap-box{margin-top:12px;padding:12px 16px;border-left:4px solid #9a7153;background:#fbf8f2;border-radius:0 10px 10px 0;line-height:1.7}.gap-box p{margin:0 0 4px}.gap-label{font-weight:900;font-size:16px}
+.habit-list li{padding:4px 0;line-height:1.6;border-bottom:1px dashed #e8dece}
+.habits-flow .exp-block{margin-bottom:14px}

@@ -2,7 +2,7 @@
         import React, { useState, useEffect, useMemo, useRef } from 'react';
         import { createRoot } from 'react-dom/client';
         import {unlockLocalWorkspace,hasLocalWorkspaceAccess} from './local-workspace.js';
-        import {HOSTED,api,ExperienceModule,ExperienceEvidence,EXPERIENCE,experienceComplete,experienceText,estimate,ConfirmAnswers,GuidedAnalysis,FeedbackPage,ServerRecords,createPrompt,copyText,createActivity,observeAnswers,SingleDisc,SingleScale} from './integration.jsx';
+        import {HOSTED,api,ExperienceModule,ExperienceEvidence,EXPERIENCE,experienceComplete,experienceText,estimate,ConfirmAnswers,GuidedAnalysis,FeedbackPage,ServerRecords,createPrompt,copyText,createActivity,observeAnswers,SingleDisc,SingleScale,HABITS,habitsOf,habitsText,qualityFlags,actionGap} from './integration.jsx';
         import { 
             Shield, User, Play, Settings, CheckCircle, AlertCircle, Copy, Printer, 
             ArrowRight, Brain, Target, ListOrdered, Plus, X, ChevronUp, ChevronDown, 
@@ -792,6 +792,7 @@
             if(r.big5)out.big5=BIG5_QUESTIONS.map(q=>q.text+' → '+r.big5[q.id]+'（符合程度）');
             if(r.holland)out.holland=r.holland.length?r.holland.map(i=>HOLLAND_ACTIVITIES[i].text):['目前沒有符合的項目'];
             if(a.lifeVision)out.lifeVision=a.lifeVision;
+            if(habitsOf(a))out.experience=habitsText(a).split('\n');
             return out;
         }
         function QuizRunner({ config, candidateInfo, configCode='', onComplete, onProgress, onAbandon, showToast=()=>{} }) {
@@ -816,14 +817,14 @@
                 const now=Date.now();
                 const evidence=raw===undefined?data:raw;
                 const awayMs=Math.max(0,activity.current.awayMs-awayOrigin.current);
-                const nextAnswers={...currentAnswers,[moduleKey]:data,_raw:{...currentAnswers._raw,[moduleKey]:evidence},_activity:activity.current,_timings:{...currentAnswers._timings,[moduleKey]:{start:origin.current,end:now,activeMs:Math.max(0,carriedActive.current+now-started.current-awayMs),awayMs,resumed:carriedActive.current>0}}};
+                const nextAnswers={...currentAnswers,[moduleKey]:data,_raw:{...currentAnswers._raw,[moduleKey]:evidence},_activity:activity.current,_timings:{...currentAnswers._timings,[moduleKey]:{start:origin.current,end:now,activeMs:(returnToReview?(currentAnswers._timings?.[moduleKey]?.activeMs||0):0)+Math.max(0,carriedActive.current+now-started.current-awayMs),awayMs,resumed:carriedActive.current>0}}};
                 setCurrentAnswers(nextAnswers); if(onProgress) onProgress(nextAnswers);
                 writeDraft({schema:2,configCode,candidate:candidateInfo,moduleName:moduleKey,answers:nextAnswers,step:isLastStep?step:step+1,ts:now});
                 if(returnToReview){setReturnToReview(false);setReviewing(true);setBusy(false);window.scrollTo(0,0);}
                 else if(!isLastStep) {setPartial({});carriedActive.current=0;origin.current=now;awayOrigin.current=activity.current.awayMs;setStep(step+1);started.current=now;window.scrollTo(0,0);setBusy(false);}
                 else {setReviewing(true);setBusy(false);window.scrollTo(0,0);}
             };
-            const restoreModule=i=>{const m=config.modules[i],r=currentAnswers._raw?.[m],saved=currentAnswers[m];let d={};if(m==='disc')d={responses:r||{real:{},ideal:{}}};else if(m==='values')d={phase:1,top3:r?.top3||[],pairChoices:r?.pairChoices||{},idx:0};else if(m==='outcomes')d={ranked:saved||[],pool:OUTCOMES_ITEMS.filter(x=>!saved?.some(y=>x.id===y.id))};else if(m==='big5')d={ratings:r||{}};else if(m==='traits')d={checked:saved||[]};else if(m==='holland')d={selected:r||[]};else if(m==='experience')d={rows:saved,index:0,stage:3};else d={selections:r||saved||{}};setPartial(d);setStep(i);setReviewing(false);started.current=Date.now();setBusy(false);};
+            const restoreModule=i=>{const m=config.modules[i],r=currentAnswers._raw?.[m],saved=currentAnswers[m];let d={};if(m==='disc')d={responses:r||{real:{},ideal:{}}};else if(m==='values')d={phase:1,top3:r?.top3||[],pairChoices:r?.pairChoices||{},idx:0};else if(m==='outcomes')d={ranked:saved||[],pool:OUTCOMES_ITEMS.filter(x=>!saved?.some(y=>x.id===y.id))};else if(m==='big5')d={ratings:r||{}};else if(m==='traits')d={checked:saved||[]};else if(m==='holland')d={selected:r||[]};else if(m==='experience')d={rows:saved,index:0,stage:3,habits:r?.habits||{}};else d={selections:r||saved||{}};setPartial(d);setStep(i);setReviewing(false);started.current=Date.now();setBusy(false);};
             if(reviewing)return <ConfirmAnswers answers={currentAnswers} summaries={reviewChoices(currentAnswers)} config={config} labels={MODULE_LABELS} busy={busy} onEdit={restoreModule} onSubmit={async()=>{if(busy)return;setBusy(true);try{await onComplete({...currentAnswers,_activity:activity.current});clearDraft(draftKey);clearLegacy()}catch(e){showToast(e.message||'送出失敗，作答草稿已保留','error');setBusy(false)}}}/>;
             if(pendingDraft?.error)return <div className="card"><p role="alert">{pendingDraft.error}</p><button className="primary" onClick={()=>{if(confirm('清除損壞草稿並重新開始？')){clearDraft(draftKey);setPendingDraft(null);}}}>重新開始</button></div>;
             if(pendingDraft) return <div className="bg-white rounded-xl p-8 space-y-5 border">
